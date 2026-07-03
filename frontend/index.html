@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineBook - Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- top bar -->
+    <header class="navbar">
+        <h1>🎬 CineBook</h1>
+        <p>Book your movie tickets in a few clicks</p>
+    </header>
+
+    <main class="container">
+
+        <!-- STEP 1 : pick a movie -->
+        <section id="movies-section">
+            <h2>Now Showing</h2>
+            <div id="movies" class="movie-grid">
+                <!-- movie cards get filled in by script.js -->
+            </div>
+        </section>
+
+        <!-- STEP 2 : pick a show time -->
+        <section id="shows-section" class="hidden">
+            <button class="back-btn" onclick="backToMovies()">&larr; Back to movies</button>
+            <h2 id="shows-title">Show timings</h2>
+            <div id="shows" class="shows-list"></div>
+        </section>
+
+        <!-- STEP 3 : pick seats + enter details -->
+        <section id="booking-section" class="hidden">
+            <button class="back-btn" onclick="backToShows()">&larr; Back to timings</button>
+            <h2>Select your seats</h2>
+
+            <!-- the screen line -->
+            <div class="screen">SCREEN THIS WAY</div>
+
+            <div id="seat-map" class="seat-map"></div>
+
+            <!-- legend -->
+            <div class="legend">
+                <span><i class="box available"></i> Available</span>
+                <span><i class="box selected"></i> Selected</span>
+                <span><i class="box booked"></i> Booked</span>
+            </div>
+
+            <!-- customer details -->
+            <div class="booking-form">
+                <h3>Your details</h3>
+                <input type="text"  id="cust-name"  placeholder="Full name" />
+                <input type="email" id="cust-email" placeholder="Email (optional)" />
+                <input type="text"  id="cust-phone" placeholder="Phone (optional)" />
+
+                <p class="summary">
+                    Seats: <span id="chosen-seats">none</span><br />
+                    Total: ₹<span id="total-amount">0</span>
+                </p>
+
+                <button id="confirm-btn" onclick="confirmBooking()">Confirm Booking</button>
+                <p id="message" class="message"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Mini project &mdash; Movie Ticket Booking System</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

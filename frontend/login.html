@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineBook - Login</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #14151a, #23242f);
+            color: #eee;
+        }
+
+        .login-card {
+            background: #1f2029;
+            width: 340px;
+            padding: 34px 28px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+            border-top: 4px solid #e50914;
+        }
+
+        .login-card .logo {
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .login-card .subtitle {
+            text-align: center;
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        .field { margin-bottom: 16px; }
+        .field label {
+            display: block;
+            font-size: 13px;
+            color: #bbb;
+            margin-bottom: 6px;
+        }
+        .field input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #333;
+            border-radius: 6px;
+            background: #14151a;
+            color: #eee;
+            font-size: 14px;
+        }
+        .field input:focus { outline: none; border-color: #e50914; }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            background: #e50914;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background .15s;
+        }
+        .login-btn:hover { background: #c40810; }
+
+        .foot {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 13px;
+            color: #aaa;
+        }
+        .foot a { color: #e50914; text-decoration: none; }
+        .foot a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="logo">🎬 CineBook</div>
+        <div class="subtitle">Login to book your tickets</div>
+
+        <form onsubmit="handleLogin(event)">
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username" required />
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required />
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <p class="foot">Don't have an account? <a href="signup.html">Sign up</a></p>
+    </div>
+
+    <script>
+        // basic demo login - takes you to the main page
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById("username").value.trim();
+            if (user) {
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+
+</body>
+</html>
